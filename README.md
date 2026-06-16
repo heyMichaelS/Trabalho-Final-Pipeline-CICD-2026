@@ -126,6 +126,28 @@ O workflow contempla três formas de execução:
 - `workflow_dispatch`: permite execução manual pela aba Actions do GitHub.
 - `schedule`: executa automaticamente toda segunda-feira às 09:00 UTC, conforme a expressão cron `0 9 * * 1`.
 
+## Evidências de execução da pipeline
+
+As imagens abaixo documentam as três formas de execução configuradas no GitHub Actions. Em todos os casos, a pipeline `Testes Automatizados` foi executada com status `Success`, gerando os artefatos de relatório da execução.
+
+### Execução por push
+
+Esta execução foi disparada automaticamente após um `push` na branch `main`. A evidência mostra o evento `on: push`, status de sucesso, duração da execução e dois artefatos gerados.
+
+![Execução da pipeline por push](docs/images/pipeline-push.png)
+
+### Execução manual
+
+Esta execução foi iniciada manualmente pela aba `Actions` do GitHub, usando o gatilho `workflow_dispatch`. A evidência mostra o evento `on: workflow_dispatch`, status de sucesso, duração da execução e dois artefatos gerados.
+
+![Execução manual da pipeline](docs/images/pipeline-manual.png)
+
+### Execução agendada
+
+Esta execução foi disparada automaticamente pelo agendamento configurado no workflow, usando o gatilho `schedule`. A evidência mostra o evento `on: schedule`, status de sucesso, duração da execução e dois artefatos gerados.
+
+![Execução agendada da pipeline](docs/images/pipeline-schedule.png)
+
 ## Relatórios de testes
 
 A pipeline gera dois relatórios de testes:
